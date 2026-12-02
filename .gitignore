@@ -1,0 +1,19 @@
+# зависимости
+node_modules/
+
+# сборка Next.js
+.next/
+out/
+
+# служебное
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
+
+# окружение
+.env
+.env*.local
+
+# Vercel
+.vercel

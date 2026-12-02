@@ -1,0 +1,27 @@
+{
+  "name": "click-lab-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.105.6",
+    "@react-three/fiber": "8.16.8",
+    "@react-three/postprocessing": "2.16.2",
+    "next": "14.2.15",
+    "postprocessing": "6.35.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.164.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "@types/three": "0.164.1",
+    "typescript": "5.5.3"
+  }
+}
