@@ -1,5 +1,6 @@
 'use client';
 
+import CrackIntro from './CrackIntro';
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useProgress } from '@react-three/drei';
@@ -24,12 +25,7 @@ export default function Presentation() {
     if (s >= 1 && s <= slides.length) setIndex(s - 1);
   }, []);
 
-  useEffect(() => {
-    if (ready) {
-      const t = setTimeout(() => setStarted(true), 400);
-      return () => clearTimeout(t);
-    }
-  }, [ready]);
+  
 
   const go = useCallback((next: number) => {
     const now = performance.now();
@@ -110,13 +106,7 @@ export default function Presentation() {
       <div className="vignette" aria-hidden />
       <div className="grain" aria-hidden />
 
-      <div className={`loader ${started ? 'loader--done' : ''}`}>
-        <div className="loader__logo">click</div>
-        <div className="loader__bar">
-          <span style={{ transform: `scaleX(${Math.min(progress, 100) / 100})` }} />
-        </div>
-        <div className="loader__pct">{Math.round(progress)}%</div>
-      </div>
+      <CrackIntro progress={progress} ready={ready} onShatter={() => setStarted(true)} />
 
       {started && <SlidePanel slide={slides[index]} key={slides[index].id} total={slides.length} />}
       {started && <Controls index={index} total={slides.length} onStep={step} onGo={go} />}
